@@ -420,9 +420,12 @@ function validateNumericGroundedness(responseText, allowedNumbers) {
 const SUPPORTED_LANGUAGES = {
   kn: "Kannada (ಕನ್ನಡ)",
   hi: "Hindi (हिंदी)",
+  bn: "Bengali (বাংলা)",
   mr: "Marathi (मराठी)",
   ta: "Tamil (தமிழ்)",
+  te: "Telugu (తెలుగు)",
   ml: "Malayalam (മലയാളം)",
+  gu: "Gujarati (ગુજરાતી)",
   as: "Assamese (অসমীয়া)",
   en: "English",
 };
@@ -431,8 +434,12 @@ function detectMessageLanguage(text, requestedLanguage) {
   if (!text || typeof text !== "string") return requestedLanguage || "en";
   if (/[\u0C80-\u0CFF]/.test(text)) return "kn";
   if (/[\u0B80-\u0BFF]/.test(text)) return "ta";
+  if (/[\u0C00-\u0C7F]/.test(text)) return "te";
   if (/[\u0D00-\u0D7F]/.test(text)) return "ml";
-  if (/[\u0980-\u09FF]/.test(text)) return "as";
+  if (/[\u0A80-\u0AFF]/.test(text)) return "gu";
+  if (/[\u0980-\u09FF]/.test(text)) {
+    return requestedLanguage === "as" ? "as" : "bn";
+  }
   if (/[\u0900-\u097F]/.test(text)) {
     if (
       requestedLanguage === "mr" ||
@@ -483,9 +490,12 @@ Always respond in the same language used by the user. Do not translate the user'
 
 - If the user asks in Kannada (ಕನ್ನಡ), you MUST respond in pure, natural Kannada.
 - If the user asks in Hindi (हिंदी), you MUST respond in pure, natural Hindi.
+- If the user asks in Bengali (বাংলা), you MUST respond in pure, natural Bengali.
 - If the user asks in Marathi (मराठी), you MUST respond in pure, natural Marathi.
 - If the user asks in Tamil (தமிழ்), you MUST respond in pure, natural Tamil.
+- If the user asks in Telugu (తెలుగు), you MUST respond in pure, natural Telugu.
 - If the user asks in Malayalam (മലയാളം), you MUST respond in pure, natural Malayalam.
+- If the user asks in Gujarati (ગુજરાતી), you MUST respond in pure, natural Gujarati.
 - If the user asks in Assamese (অসমীয়া), you MUST respond in pure, natural Assamese.
 - If the user asks in English, respond in English.
 - If the user switches languages during the conversation, follow the new language immediately.
@@ -662,9 +672,11 @@ app.post("/api/stt", async (req, res) => {
       else if (code.startsWith("hi")) detectedShortLang = "hi";
       else if (code.startsWith("mr")) detectedShortLang = "mr";
       else if (code.startsWith("ta")) detectedShortLang = "ta";
+      else if (code.startsWith("te")) detectedShortLang = "te";
       else if (code.startsWith("ml")) detectedShortLang = "ml";
-      else if (code.startsWith("as") || code.startsWith("bn"))
-        detectedShortLang = "as";
+      else if (code.startsWith("gu")) detectedShortLang = "gu";
+      else if (code.startsWith("bn")) detectedShortLang = language === "as" ? "as" : "bn";
+      else if (code.startsWith("as")) detectedShortLang = "as";
       else if (code.startsWith("en")) detectedShortLang = "en";
     }
 

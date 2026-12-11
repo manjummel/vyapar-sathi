@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import Report from '@/Report';
 import { LocationPickerMap } from './components/maps/LocationPickerMap';
 import { ComponentLab } from './components/lab/ComponentLab';
-import { LocationData, AnalysisReportData, UserInputs } from './types/advisory';
+import { ProgressBar } from './components/common/ProgressBar';
+import { LocationData, AnalysisReportData } from './types/advisory';
 import { LanguageCode, getTranslation } from './data/translations';
 import { reverseGeocode } from './services/geocoding';
 import { MapplsSearchInput } from './components/maps/MapplsSearchInput';
@@ -79,10 +80,6 @@ function App() {
 
   const recognitionRef = useRef<any>(null);
   const t = getTranslation(language);
-
-  if (isLab) {
-    return <ComponentLab onExit={() => setIsLab(false)} />;
-  }
 
   // Synchronize pre-report inputs to Copilot context in real-time
   useEffect(() => {
@@ -256,6 +253,17 @@ function App() {
     }
   };
 
+  const handleExitLab = () => {
+    setIsLab(false);
+    if (window.location.pathname.includes('/lab') || window.location.search.includes('lab=true')) {
+      window.history.replaceState(null, '', '/');
+    }
+  };
+
+  if (isLab) {
+    return <ComponentLab onExit={handleExitLab} />;
+  }
+
   if (reportState !== 'setup' && category) {
     return (
       <Report
@@ -273,10 +281,9 @@ function App() {
           setCategory(null);
         }}
         onStepNavigate={(step) => {
+          if (step === 'report') return;
           setReportState('setup');
-          if (step !== 'report') {
-            setPage(step);
-          }
+          setPage(step);
         }}
         analysisData={analysisData || undefined}
         errorMessage={analysisError}
@@ -306,6 +313,7 @@ function App() {
             <ChevronDown size={13} />
           </button>
         </header>
+        <ProgressBar currentStep={page} language={language} onStepClick={handleStepClick} />
 
         <div className="content-wrap">
           {page === 'language' && (
