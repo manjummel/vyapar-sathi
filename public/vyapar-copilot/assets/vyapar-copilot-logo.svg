@@ -1,0 +1,92 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg">
+      <stop offset="0%" stop-color="#F8F7EF"/>
+      <stop offset="75%" stop-color="#EAF2E5"/>
+      <stop offset="100%" stop-color="#DCE8D7"/>
+    </radialGradient>
+
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#164C3B"/>
+      <stop offset="100%" stop-color="#0D3329"/>
+    </linearGradient>
+
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="5" stdDeviation="6"
+        flood-color="#164C3B" flood-opacity=".18"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <circle cx="100" cy="100" r="96" fill="url(#bg)"/>
+  <circle cx="100" cy="100" r="92"
+    fill="none" stroke="#C9D8C2" stroke-width="2"/>
+
+  <!-- Soft glow -->
+  <circle cx="100" cy="92" r="65"
+    fill="#CBE8C9" opacity=".28"/>
+
+  <g filter="url(#shadow)">
+
+    <!-- Left ear -->
+    <rect x="28" y="78" width="22" height="44"
+      rx="11" fill="#164C3B"/>
+    <rect x="32" y="84" width="12" height="32"
+      rx="6" fill="#A8C79A"/>
+
+    <!-- Right ear -->
+    <rect x="150" y="78" width="22" height="44"
+      rx="11" fill="#164C3B"/>
+    <rect x="156" y="84" width="12" height="32"
+      rx="6" fill="#A8C79A"/>
+
+    <!-- Robot head -->
+    <rect x="42" y="45" width="116" height="110"
+      rx="38"
+      fill="#F8F7EF"
+      stroke="#D9DFD1"
+      stroke-width="2"/>
+
+    <!-- Face -->
+    <rect x="52" y="60" width="96" height="72"
+      rx="27" fill="url(#face)"/>
+
+    <!-- Screen shine -->
+    <path d="M65 70 Q72 64 82 64"
+      stroke="#FFFFFF"
+      stroke-opacity=".12"
+      stroke-width="5"
+      stroke-linecap="round"/>
+
+    <!-- Eyes -->
+    <path d="M72 91 Q78 84 84 91"
+      fill="none"
+      stroke="#B9E8C5"
+      stroke-width="5"
+      stroke-linecap="round"/>
+
+    <path d="M116 91 Q122 84 128 91"
+      fill="none"
+      stroke="#B9E8C5"
+      stroke-width="5"
+      stroke-linecap="round"/>
+
+    <!-- Smile -->
+    <path d="M88 104 Q100 116 112 104"
+      fill="none"
+      stroke="#B9E8C5"
+      stroke-width="5"
+      stroke-linecap="round"/>
+
+    <!-- Headset microphone -->
+    <path d="M151 108 Q165 108 165 124 Q165 138 151 138"
+      fill="none"
+      stroke="#164C3B"
+      stroke-width="5"
+      stroke-linecap="round"/>
+
+    <rect x="145" y="133" width="17" height="9"
+      rx="4.5" fill="#164C3B"/>
+
+  </g>
+</svg>
