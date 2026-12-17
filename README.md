@@ -44,7 +44,6 @@ VyaparSaathi helps aspiring and existing micro-entrepreneurs evaluate business v
 
 ```text
 sih-rural-business-advisor/
-├── .env.example                 # Frontend environment variable template
 ├── index.html
 ├── package.json                 # Frontend scripts & dependencies
 ├── tailwind.config.js
@@ -55,7 +54,6 @@ sih-rural-business-advisor/
 ├── public/
 │   └── vyapar-copilot/          # Floating AI Copilot widget assets
 ├── backend/
-│   ├── .env.example             # Backend environment variable template
 │   ├── package.json             # Backend scripts & dependencies
 │   ├── server.js                # Express API server (Gemini, Sarvam STT, Copilot)
 │   └── data/                    # Cached UI translations & district data
@@ -94,40 +92,7 @@ npm install
 npm --prefix backend install
 ```
 
-### 2. Configure Environment Variables
-
-Copy the example environment files and fill in your keys:
-
-```sh
-cp backend/.env.example backend/.env
-cp .env.example .env
-```
-
-**`backend/.env`**:
-
-```env
-GEMINI_API_KEY=your_gemini_api_key
-SARVAM_API_KEY=your_sarvam_api_key
-PORT=5000
-
-# Optional: Mappls REST API credentials for rural POI coverage
-MAPPLS_CLIENT_ID=
-MAPPLS_CLIENT_SECRET=
-
-# Optional: data.gov.in API key & MSME Udyam resource UUID
-DATA_GOV_IN_API_KEY=
-UDYAM_RESOURCE_ID=
-```
-
-**`.env` (Frontend, optional)**:
-
-```env
-VITE_MAPPLS_TOKEN=
-```
-
-> **Security Note:** Never expose `GEMINI_API_KEY` or `SARVAM_API_KEY` in frontend environment variables. Keep all secret keys in `backend/.env`.
-
-### 3. Run Locally
+### 2. Run Locally
 
 Start both the Express backend (port `5000`) and Vite frontend (port `5173`) with a single command:
 
